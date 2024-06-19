@@ -22,7 +22,7 @@ If you want to rerun a script with slightly modified inputs, you can modify the 
 `cat KEYSTROKES.my_script | $SHARC/my_script.py`.
 
 # Initial Conditions
-Create a molden file from a Frequency Analysis of your Molecule of Interest: [educt_optfreq0.out.molden](uploads/3dcc4740279a7b245114eb6f6eb5f337/educt_optfreq0.out.molden). For larger systems, it might be more advisable to sample from a groundstate MD trajectory instead (`$SHARC/amber_to_initconds.py, $SHARC/fermions_to_initconds.py (experimental, check command line options)`)
+Create a molden file from a Frequency Analysis of your Molecule of Interest: . For larger systems, it might be more advisable to sample from a groundstate MD trajectory instead (`$SHARC/amber_to_initconds.py, $SHARC/fermions_to_initconds.py (experimental, check command line options)`)
 For the Tutorial: Download the file and place it in an empty folder.
 The initial conditions calculations and trajectories will be run in this folder and its subfolders.
 First, draw 100 samples from a Wigner distribution.
