@@ -25,7 +25,7 @@ If you want to rerun a script with slightly modified inputs, you can modify the 
 Create a molden file from a Frequency Analysis of your Molecule of Interest: [freq.mld](https://github.com/MartinPeschel/SHARC-Fermions-Tutorial/blob/main/freq.mld). For larger systems, it might be more advisable to sample from a groundstate MD trajectory instead (`$SHARC/amber_to_initconds.py, $SHARC/fermions_to_initconds.py (experimental, check command line options)`)
 For the Tutorial: Download the file and place it in an empty folder.
 The initial conditions calculations and trajectories will be run in this folder and its subfolders.
-First, draw 100 samples from a Wigner distribution.
+First, draw 50 samples from a Wigner distribution.
 ```
 $SHARC/wigner.py -n 50 educt_optfreq0.out.molden 
 ```
