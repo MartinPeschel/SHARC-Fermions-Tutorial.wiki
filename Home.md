@@ -1,5 +1,5 @@
 # General setup
-The full tutorial we are following can be found here: [Tutorial](https://sharc-md.org/wp-content/uploads/2023/04/SHARC_Tutorial.pdf), we will only be give a rough outline here, and focus on differences when running with the FermiONs++ interface on the Ochsenfeld cluster. There is a module for SHARC and a corresponding conda environment. Before we start our simulations, we load these
+The full tutorial we follow is found here: [Tutorial](https://sharc-md.org/wp-content/uploads/2023/04/SHARC_Tutorial.pdf). We will only give a rough outline here, and focus on differences when running with the FermiONs++ interface on the Ochsenfeld cluster. There is a module for SHARC and a corresponding conda environment. Before we start our simulations, we load these
 ```
 unset MODULEPATH
 source /opt/sw/Modules/4.7.1/init/bash
@@ -10,13 +10,13 @@ and execute
 ```
 ls $SHARC
 ```
-to see all the beautiful python scripts that SHARC provides.
+to see all the beautiful python3 scripts that SHARC provides.
 
 # Disclaimer
-The quantum chemical method chosen here is NOT appropriate for the system under study, do not actually simulate the photorelaxation of iminium ions after hard UV excitation using TDA-PBE/def2-SVP. We only chose this example to be consistent with the tutorial from the SHARC website. We will see later on, why TDA is not a good choice for this problem.
+The quantum chemical method chosen here is NOT appropriate for the system under study! Do not simulate the photorelaxation of iminium ions after hard UV excitation using TDA-PBE/def2-SVP. We only chose this example to be consistent with the tutorial from the SHARC website. We will see later on, why TDA is not a good choice for this problem.
 
 # General Information
-Many of the SHARC scripts are interactive. When you have run `$SHARC/my_script.py`, there will be a file 
+Many of the SHARC scripts are interactive. When you run `$SHARC/my_script.py`, there will be a file 
 called `KEYSTROKES.my_script`. These document your inputs and are overwritten when you rerun the script.
 If you want to rerun a script with slightly modified inputs, you can modify the file and run
 `cat KEYSTROKES.my_script | $SHARC/my_script.py`.
