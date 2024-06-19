@@ -111,7 +111,7 @@ Population Fits:
 ```
 $SHARC/make_fit.py
 ```
-Crossing geometries (https://github.com/MartinPeschel/SHARC-Fermions-Tutorial/blob/main/KEYSTROKES.crossing):
+Crossing geometries ([KEYSTROKES.crossing](https://github.com/MartinPeschel/SHARC-Fermions-Tutorial/blob/main/KEYSTROKES.crossing)):
 ```
 $SHARC/crossing.py
 ```
