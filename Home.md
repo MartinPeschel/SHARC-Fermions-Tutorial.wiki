@@ -1,5 +1,5 @@
 # General setup
-The full tutorial we are following can be found here: [Tutorial](https://sharc-md.org/wp-content/uploads/2023/04/SHARC_Tutorial.pdf), we will only be give a rough outline here, and focus on differences when running with the FermiONs++ interface on the Ochsenfeld cluster. Thanks to Felix Bangerter, there is a module for SHARC and a corresponding conda environment. Before we start our simulations, we load these
+The full tutorial we are following can be found here: [Tutorial](https://sharc-md.org/wp-content/uploads/2023/04/SHARC_Tutorial.pdf), we will only be give a rough outline here, and focus on differences when running with the FermiONs++ interface on the Ochsenfeld cluster. There is a module for SHARC and a corresponding conda environment. Before we start our simulations, we load these
 ```
 unset MODULEPATH
 source /opt/sw/Modules/4.7.1/init/bash
