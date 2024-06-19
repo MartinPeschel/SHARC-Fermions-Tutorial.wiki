@@ -27,7 +27,7 @@ For the Tutorial: Download the file and place it in an empty folder.
 The initial conditions calculations and trajectories will be run in this folder and its subfolders.
 First, draw 100 samples from a Wigner distribution.
 ```
-$SHARC/wigner.py -n 100 educt_optfreq0.out.molden 
+$SHARC/wigner.py -n 50 educt_optfreq0.out.molden 
 ```
 Now we will set up the actual calculation. Download and inspect the PyFermions input: [Fermions_config.py](https://github.com/MartinPeschel/SHARC-Fermions-Tutorial/blob/main/Fermions_config.py) Be aware that SHARC does not check the setting in this file and should enable a calculation of all the things that SHARC needs (except wavefunction overlaps). That means `nroots` + 1 should be at least equal to the largest number of states for any multiplicity (but can be greater). `trans_dipoles` should be `true`. If you have triplet states, `soc` and `triplets` should be `true`.
 Since I did not write a proper basis set conversion from fermions to cis_nto, you need to provide your chosen basis set in turbomole format. Download it from basis set exchange or get the file for the tutorial here [basis](https://github.com/MartinPeschel/SHARC-Fermions-Tutorial/blob/main/basis).
