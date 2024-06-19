@@ -22,21 +22,21 @@ If you want to rerun a script with slightly modified inputs, you can modify the 
 `cat KEYSTROKES.my_script | $SHARC/my_script.py`.
 
 # Initial Conditions
-Create a molden file from a Frequency Analysis of your Molecule of Interest: . For larger systems, it might be more advisable to sample from a groundstate MD trajectory instead (`$SHARC/amber_to_initconds.py, $SHARC/fermions_to_initconds.py (experimental, check command line options)`)
+Create a molden file from a Frequency Analysis of your Molecule of Interest: [freq.mld](https://github.com/MartinPeschel/SHARC-Fermions-Tutorial/blob/main/freq.mld). For larger systems, it might be more advisable to sample from a groundstate MD trajectory instead (`$SHARC/amber_to_initconds.py, $SHARC/fermions_to_initconds.py (experimental, check command line options)`)
 For the Tutorial: Download the file and place it in an empty folder.
 The initial conditions calculations and trajectories will be run in this folder and its subfolders.
 First, draw 100 samples from a Wigner distribution.
 ```
 $SHARC/wigner.py -n 100 educt_optfreq0.out.molden 
 ```
-Now we will set up the actual calculation. Download and inspect the PyFermions input: [Fermions_config.py](uploads/5ea4f8c52b4bc98fc6b8430dfa119619/Fermions_config.py) Be aware that SHARC does not check the setting in this file and should enable a calculation of all the things that SHARC needs (except wavefunction overlaps). That means `nroots` + 1 should be at least equal to the largest number of states for any multiplicity (but can be greater). `trans_dipoles` should be `true`. If you have triplet states, `soc` and `triplets` should be `true`.
-Since I did not write a proper basis set conversion from fermions to cis_nto, you need to provide your chosen basis set in turbomole format. Download it from basis set exchange or get the file for the tutorial here [basis](uploads/63ba1ca0ea547eb2a0a427feabece4a9/basis).
+Now we will set up the actual calculation. Download and inspect the PyFermions input: [Fermions_config.py](https://github.com/MartinPeschel/SHARC-Fermions-Tutorial/blob/main/Fermions_config.py) Be aware that SHARC does not check the setting in this file and should enable a calculation of all the things that SHARC needs (except wavefunction overlaps). That means `nroots` + 1 should be at least equal to the largest number of states for any multiplicity (but can be greater). `trans_dipoles` should be `true`. If you have triplet states, `soc` and `triplets` should be `true`.
+Since I did not write a proper basis set conversion from fermions to cis_nto, you need to provide your chosen basis set in turbomole format. Download it from basis set exchange or get the file for the tutorial here [basis](https://github.com/MartinPeschel/SHARC-Fermions-Tutorial/blob/main/basis).
 
 Execute
 ```
 $SHARC/setup_init.py
 ```
-and navigate through the interactive script ([KEYSTROKES.setup_init](uploads/6ccbe10d87fb814ff5cadc4929628fcf/KEYSTROKES.setup_init)). After a successful run, you should have directories `ICOND_00000` to `ICOND_00100`. To run the calculations in these folders, via a slurm-batch script, download [make_tasklist.sh](uploads/1e137a99ee10d7f79cf8434c01428eb2/make_tasklist.sh) and [submit_tasklist.sh](uploads/fc849d85014cbe42c19cb917bc86e0ca/submit_tasklist.sh) and run
+and navigate through the interactive script ([KEYSTROKES.setup_init](https://github.com/MartinPeschel/SHARC-Fermions-Tutorial/blob/main/KEYSTROKES.setup_init)). After a successful run, you should have directories `ICOND_00000` to `ICOND_00100`. To run the calculations in these folders, via a slurm-batch script, download [make_tasklist.sh](https://github.com/MartinPeschel/SHARC-Fermions-Tutorial/blob/main/make_tasklist.sh) and [submit_tasklist.sh](https://github.com/MartinPeschel/SHARC-Fermions-Tutorial/blob/main/submit_tasklist.sh) and run
 ```
 bash make_tasklist.sh
 sbatch submit_tasklist.sh
@@ -45,7 +45,7 @@ Inspect the `QM.out` files in the `ICOND_*` directories.
 
 # Selection of initial excited states
 If they are all present, we can interactively select the states where we want to start the dynamics
-([KEYSTROKES.excite](uploads/35f7fb4d685ee0f279fca33365ef3e01/KEYSTROKES.excite)). 
+([KEYSTROKES.excite](https://github.com/MartinPeschel/SHARC-Fermions-Tutorial/blob/main/KEYSTROKES.excite)). 
 ```
 $SHARC/excite.py
 ```
@@ -61,7 +61,7 @@ The directories can be set up using the interactive script
 ```
 $SHARC/setup_traj.py
 ``` 
-([KEYSTROKES.setup_traj](uploads/00d8c5a834145f0c07fcf405db64c464/KEYSTROKES.setup_traj)).
+([KEYSTROKES.setup_traj](https://github.com/MartinPeschel/SHARC-Fermions-Tutorial/blob/main/KEYSTROKES.setup_traj)).
 This creates directories called `Singlet_x` where `x` is your initial state. Inside are the directories
 for the trajectories, `TRAJ_000XX`. Inside are a lot of files, we will talk about `input`, `geom`, `veloc`,
 `run.sh`, `runSHARC.sh`, `QM/runQM.sh`. 
@@ -79,6 +79,7 @@ Diagnostics on (running and finished) trajectories can be obtained interactively
 ```
 $SHARC/diagnostics.py
 ```
+[KEYSTROKES.diagnostics](https://github.com/MartinPeschel/SHARC-Fermions-Tutorial/blob/main/KEYSTROKES.diagnostics)
 
 # Analysing single trajectories
 Go into one trajectory directory and execute 
@@ -98,11 +99,11 @@ $SHARC/geo.py -g output.xyz -t 0.5 > geo.out
 ```
 
 # Analysing the trajectory ensemble
-Population plots:
+Population plots ([KEYSTROKES.populations](https://github.com/MartinPeschel/SHARC-Fermions-Tutorial/blob/main/KEYSTROKES.populations)):
 ```
 $SHARC/populations.py
 ```
-Transition Matrizes:
+Transition Matrizes ([KEYSTROKES.transition](https://github.com/MartinPeschel/SHARC-Fermions-Tutorial/blob/main/KEYSTROKES.transition)):
 ```
 $SHARC/transition.py
 ```
@@ -110,7 +111,7 @@ Population Fits:
 ```
 $SHARC/make_fit.py
 ```
-Crossing geometries:
+Crossing geometries (https://github.com/MartinPeschel/SHARC-Fermions-Tutorial/blob/main/KEYSTROKES.crossing):
 ```
 $SHARC/crossing.py
 ```
